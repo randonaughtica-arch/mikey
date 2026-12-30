@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mikey</title>
+<meta name="claude:search" content="A page that shows one short looping meme video, Mikey follows the rules, filling the screen on black, and nothing else. It starts muted; tapping or pressing a key turns the sound on or off. The video contains flashing pictures.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color-scheme:dark}
+video{display:block;width:100%;height:100vh;height:100dvh;object-fit:contain;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body>
+<video id="v" src="mikey.mp4" muted loop playsinline preload="auto" tabindex="0" aria-label="Mikey follows the rules. Flashing pictures. Press to turn the sound on or off."></video>
+<script>
+{
+  const v = document.getElementById('v');
+  // starts by itself (browsers only allow that muted), unless the visitor asked for less motion
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+  const press = () => {
+    if (v.paused) { v.muted = false; v.play().catch(() => {}); }
+    else if (v.muted) { v.muted = false; v.currentTime = 0; }
+    else v.muted = true;
+  };
+  v.addEventListener('click', press);
+  v.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); press(); } });
+}
+</script>
+</body>
+</html>
